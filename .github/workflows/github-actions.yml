@@ -76,6 +76,7 @@ jobs:
           run: |
             set -euo pipefail
             entries=(
+              '{"model":"rt-be86u","asset":"RT-BE86U","sdk":"src-rt-5.04behnd.4916","ui":"default","skip":false}'
               '{"model":"gt-be98","asset":"GT-BE98","sdk":"src-rt-5.04behnd.4916","ui":"default","skip":false}'
               '{"model":"gt-be98","asset":"GT-BE98","sdk":"src-rt-5.04behnd.4916","ui":"rog","skip":false}'
               '{"model":"rt-be58u","asset":"RT-BE58U","sdk":"src-rt-5.04behnd.4916","ui":"default","skip":false}'
@@ -101,7 +102,7 @@ jobs:
                 fi
               done
               if [ "${#selected[@]}" -eq 0 ]; then
-                echo "::error::Unknown model '${REQUESTED_MODEL}'. Valid values: gt-be98, rt-be58u, rt-be82u, rt-be82m."
+                echo "::error::Unknown model '${REQUESTED_MODEL}'. Valid values: rt-be86u, gt-be98, rt-be58u, rt-be82u, rt-be82m."
                 exit 1
               fi
               entries=("${selected[@]}")
@@ -476,6 +477,7 @@ jobs:
             # not. This keeps repeated runs idempotent and never advertises a
             # model for which this release has no image.
             for entry in \
+              "rt-be86u:RT-BE86U" \
               "gt-be98:GT-BE98" \
               "rt-be58u:RT-BE58U" \
               "rt-be82u:RT-BE82U" \
